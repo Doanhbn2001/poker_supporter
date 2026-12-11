@@ -18,6 +18,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
           <NavLink href="/tournaments" except={["/tournaments/new"]}>Tournaments</NavLink>
           <NavLink href="/cash" except={["/cash/new"]}>Cash</NavLink>
           <NavLink href="/fund">Fund</NavLink>
+          <NavLink href="/seasons">Seasons</NavLink>
           <NavLink href="/players" except={[`/players/${user.id}`]}>Players</NavLink>
           <NavLink href="/guide">Guide</NavLink>
           <NavLink href="/tips">Tips</NavLink>

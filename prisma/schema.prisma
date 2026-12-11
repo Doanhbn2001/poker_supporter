@@ -103,6 +103,18 @@ model Transaction {
   @@index([happenedAt])
 }
 
+/// A finished season. Ending a season stores its final leaderboards here, then deletes its games and
+/// fund transactions and zeroes crowns and opening balances, so the next season starts from scratch.
+model Season {
+  /// 1, 2, 3, … The current (unarchived) season is the highest number + 1.
+  number       Int      @id
+  name         String
+  endedAt      DateTime @db.Date
+  /// Final standings: `Leaderboards` from src/lib/stats.ts ({ all, tour, cash }), amounts in cents.
+  leaderboards Json
+  createdAt    DateTime @default(now())
+}
+
 /// A Poker Now account (the id after " @ " in the log) linked to a player, remembered for later imports.
 model PokerNowAlias {
   pokerNowId String @id
